@@ -12,9 +12,15 @@ Live version (needs a Claude sign-in): https://claude.ai/artifact/QfkDS5QyYL52gd
 - AI-assisted moderation, master notes compiled from all notes for a course
 - Ratings, corrections sent to uploaders, inbox, requests board, leaderboards with streaks and coins
 - Study and Contribute modes; copy, download and print protection with watermarks
+- Exam countdowns with daily study targets, "when and where" study plans, weekly goals, onboarding tips
+- Social proof and nudges: reviewed badges, weekly top-3 badge, streak reminders, peer comparison
+- "Your own notes come first" page and an About us page for the developers
 
 ## Files
-- `index.html` – the whole site in one file
+- `index.html` – the whole site in one file (readable source)
+- `index.min.html` – minified build that is published (about 56 KB compressed)
+- `docs/UX.md` – UX design file: personas, Lean Canvas, SWOT, competitors, user stories, flowchart, roadmap checklist
+- `CLAUDE.md` – how the site is built and how to change and publish it
 - `docs-prompt.md` – the original product prompt (S-T-A-R-T)
 
 ## Running it elsewhere
