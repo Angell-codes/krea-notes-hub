@@ -128,6 +128,9 @@ input,select,textarea{border-radius:8px;border-width:1px}
 .linkbtn{background:none!important;border:0;padding:0;min-height:0;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
 .celebrate{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:#0006;animation:fade .2s}.celebrate div{background:var(--card);border-radius:16px;padding:28px 32px;text-align:center;max-width:340px;box-shadow:0 20px 50px #0004}
 @keyframes fade{from{opacity:0}}
+body[data-wall]:not([data-wall=plain]) .hero,body[data-wall]:not([data-wall=plain]) .banner,body[data-wall]:not([data-wall=plain]) main{background:transparent!important}body[data-wall]:not([data-wall=plain]) .banner{border-bottom:0}
+body[data-wall]:not([data-wall=plain]) .top{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px)}
+[hidden]{display:none!important}body.focusing .top,body.focusing .foot2,body.focusing .banner{display:none}body.focusing main{padding-top:10px}
 @media print{body>*{display:none!important}body::after{content:'Printing is turned off for Krea Notes Hub. Please read notes on your device.';display:block;padding:40px;font:18px 'Source Sans 3',sans-serif}}
 </style>
 <footer class="foot2"><div class="wrap"><p>Student-run. Not an official Krea University service. Share only notes you wrote or have the right to share. Emails are only visible to moderators.</p><p style="padding-top:0">Built by <a href="#about" style="color:#fff">our team</a>: <a href="https://www.linkedin.com/in/angel-bothra-5a79ab277/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Angel Bothra</a> and <a href="https://www.linkedin.com/in/manavi-khanna-1a2282304/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Manavi Khanna</a>, developers of Krea Notes Hub.</p></div></footer>
@@ -325,7 +328,7 @@ function nav(){
   const pend=admin?[...NOTE.values()].filter(n=>nstat(n)==='pend'&&!n.hidden).length:0;
   const un=inbox().filter(i=>i.at>(mine.seen||0)).length;const L=MODE==='contribute'?[['contribute','Dashboard'],['requests','Requests'],['leaders','Leaderboard'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]]:[['home','Browse'],['studio','Study helper'],['leaders','Leaderboard'],['saved','Saved'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]];if(admin)L.push(['admin','Moderate'+(pend?` (${pend})`:'')]);L.push(['first','Why your notes'],['about','About us']);const sw=`<span class="row modesw" style="gap:0;border-radius:8px;padding:3px;margin-right:6px"><button class="sm ${MODE==='study'?'on':''}" data-act="mode" data-m="study" style="min-height:32px;border:0">Studying</button><button class="sm ${MODE==='contribute'?'on':''}" data-act="mode" data-m="contribute" style="min-height:32px;border:0">Contributing</button></span>`;
   const P=L.slice(0,4),M=L.slice(4),lk=([h,t],c='')=>`<a href="#${h}" class="${c} ${r===h?'on':''}">${t}</a>`;
-  $('#nav').innerHTML=sw+P.map(x=>lk(x,'prim')).join('')+`<details class="more"><summary>${M.some(([h])=>h===r)?'<b>More</b>':'More'} ▾</summary><div class="menu">${P.map(x=>lk(x,'mob')).join('')}${M.map(x=>lk(x)).join('')}</div></details>`+`<a class="btn pri" href="#upload" style="margin-left:6px">Upload notes</a>`;
+  $('#nav').innerHTML=sw+P.map(x=>lk(x,'prim')).join('')+`<details class="more"><summary>${M.some(([h])=>h===r)?'<b>More</b>':'More'} ▾</summary><div class="menu">${P.map(x=>lk(x,'mob')).join('')}${M.map(x=>lk(x)).join('')}<a href="#" data-act="themes">🎨 Theme</a></div></details>`+`<a class="btn pri" href="#upload" style="margin-left:6px">Upload notes</a>`;
 }
 function noteCard(n){
   const c=COURSES.get(n.c),m=c?.majors[0]?.m,r=RAT[n.id],st=nstat(n);
@@ -469,11 +472,11 @@ function vNote(id){
   <h2 style="margin-top:30px">Comments and questions (${cs.length})</h2>
   ${cs.map(x=>`<div class="panel" style="margin-bottom:10px;padding:14px 16px"><p class="row small" style="margin:0 0 6px">${avatar(handle(x.uid))}<b>@${esc(handle(x.uid))}</b><span class="mut">${when(x.at)}</span>${x.uid===uid?`<span class="sp"></span><button class="sm" data-act="delc" data-i="${esc(x.id)}">Delete</button>`:''}</p><p style="margin:0;white-space:pre-wrap">${esc(x.b)}</p></div>`).join('')}
   <form data-f="comment" data-n="${esc(id)}"><textarea name="b" required maxlength="2000" placeholder="Ask a question or say thanks" style="min-height:80px"></textarea><button class="pri" style="margin-top:8px">Post comment</button></form></article>
-  <aside style="display:grid;gap:16px;align-content:start"><div class="panel">
+  ${ui.focus===id?focusAside(n):''}<aside style="display:grid;gap:16px;align-content:start" ${ui.focus===id?'hidden':''}><div class="panel">
   <h3>${r.n?avg(id).toFixed(1)+' out of 5':'Not rated yet'}</h3><p class="small mut" style="margin-top:-4px">${r.n} rating${r.n===1?'':'s'} · ${r.help} found it helpful</p>
   ${own?'<p class="small mut">You can’t rate your own notes.</p>':`<p class="small" style="margin:10px 0 0;font-weight:700">Your rating</p><div class="rate row" style="gap:0">${[1,2,3,4,5].map(s=>`<button data-act="rate" data-n="${esc(id)}" data-s="${s}" class="${(my.s||0)>=s?'on':''}" aria-label="${s} star${s>1?'s':''}">★</button>`).join('')}</div>
   <button data-act="help" data-n="${esc(id)}" class="${my.h?'pri':''}" aria-pressed="${!!my.h}" style="width:100%;margin-top:8px">${my.h?'✓ Marked helpful':'This helped me'}</button>`}
-  <div style="display:grid;gap:8px;margin-top:12px"><button class="coral" data-act="studio" data-n="${esc(id)}">✨ Improve with Study helper</button><button data-act="typed" data-n="${esc(id)}">✍️ Handwriting → typed</button><a class="btn" href="#deck-${esc(id)}">🎞 Slides</a><a class="btn" href="#deck-${esc(id)}" data-act="talk">▶ Watch a talklet</a><button data-act="save" data-n="${esc(id)}">${saved.has(id)?'★ Saved':'☆ Save for later'}</button><button data-act="flag" data-n="${esc(id)}">Flag a mistake</button><button data-act="report" data-n="${esc(id)}">Report a problem</button>
+  <div style="display:grid;gap:8px;margin-top:12px"><button class="pri" data-act="focus" data-n="${esc(id)}">🎧 Start focus session</button><button class="coral" data-act="studio" data-n="${esc(id)}">✨ Improve with Study helper</button><button data-act="typed" data-n="${esc(id)}">✍️ Handwriting → typed</button><a class="btn" href="#deck-${esc(id)}">🎞 Slides</a><a class="btn" href="#deck-${esc(id)}" data-act="talk">▶ Watch a talklet</a><button data-act="save" data-n="${esc(id)}">${saved.has(id)?'★ Saved':'☆ Save for later'}</button><button data-act="flag" data-n="${esc(id)}">Flag a mistake</button><button data-act="report" data-n="${esc(id)}">Report a problem</button>
   ${own?`<a class="btn" href="#edit-${esc(id)}">Edit my note</a><button data-act="delnote" data-n="${esc(id)}">Delete my note</button>`:''}${admin?`<button data-act="hide" data-n="${esc(id)}">${n.hidden?'Unhide note':'Hide from students'}</button>`:''}</div></div>
   ${!chaptersOf(n).length?(()=>{const it=noteItems(n),pr=noteProg(n);return `<div class="panel"><h3>Your checklist</h3><div style="margin:-2px 0 10px">${bar(pr.p)}<p class="small" style="margin:6px 0 0"><b>${Math.round(pr.p*100)}%</b> complete</p></div>${it.map(i=>`<label class="check"><input type="checkbox" data-act="tick" data-k="${esc(i.key)}" ${PROG[i.key]?.d?'checked':''}> ${esc(i.label)}</label>`).join('')}</div>`})():''}
   ${(()=>{const ch=chaptersOf(n),fac=myFactor();const tot=n.w||n.pg?Math.round(estMin(n.w,n.pg,n.c)*fac):0;if(!ch.length&&!tot)return '';
@@ -770,6 +773,32 @@ function vAbout(){
   <div class="panel" style="margin-top:30px"><h3>What the site does</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">${[['📚','Notes by course','Every Krea major and course, core and electives, with faculty listed'],['✨','Study helper','AI that types up handwriting, explains, adds diagrams, makes quizzes and talklets'],['✅','Progress','Checklists, study-time estimates and streaks'],['🏆','Community','Ratings, corrections, requests, leaderboards and coins']].map(([i,t,d])=>`<div><p style="font-size:26px;margin:0">${i}</p><b>${t}</b><p class="small mut" style="margin:4px 0 0">${d}</p></div>`).join('')}</div></div>
   <p class="small mut" style="margin-top:20px">Krea Notes Hub is a student project and not an official Krea University service. Ideas or problems? Post them on the <a href="#requests" data-act="rtabgo">Requests board</a>.</p></section>`;
 }
+const WALLS=[
+ {k:'plain',n:'Plain',d:'Clean white',sw:'#ffffff'},
+ {k:'paper',n:'Notebook',d:'Warm paper with a dot grid',sw:'radial-gradient(#d8cdb4 1.2px,transparent 1.3px) 0 0/14px 14px,#faf6ec'},
+ {k:'calm',n:'Calm',d:'Soft sage green',sw:'linear-gradient(160deg,#e6f2ec,#f6faf8)'},
+ {k:'sunset',n:'Sunset',d:'Peach to lilac',sw:'linear-gradient(160deg,#ffe3d3,#efe1ff)'},
+ {k:'ocean',n:'Ocean',d:'Light sea blue',sw:'linear-gradient(160deg,#dcefff,#eefaf7)'},
+ {k:'night',n:'Night study',d:'Dark with stars, easy on the eyes',sw:'radial-gradient(#ffffffaa 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(#ffffff66 1px,transparent 1.5px) 20px 25px/60px 60px,linear-gradient(160deg,#0e1630,#1b1240)',dark:1},
+ {k:'dark',n:'Dark',d:'Plain dark',sw:'#121417',dark:1}];
+let WALL='plain';try{WALL=localStorage.getItem('kn-wall')||'plain'}catch{}
+function applyWall(){const w=WALLS.find(x=>x.k===WALL)||WALLS[0];document.body.dataset.wall=w.k;document.body.style.background=w.k==='plain'?'':w.sw;document.body.style.backgroundAttachment='fixed';document.documentElement.style.colorScheme=w.dark?'dark':(w.k==='plain'?'':'light')}
+function openThemes(){const dl=$('#dlg'),f=$('#dlgf');f.innerHTML=`<h2>Choose a study theme</h2><p class="small mut">Saved on this device.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">${WALLS.map(w=>`<button type="button" data-act="wall" data-w="${w.k}" style="display:block;height:auto;padding:0;text-align:left;overflow:hidden;${WALL===w.k?'outline:3px solid var(--pri)':''}"><span style="display:block;height:70px;background:${w.sw}"></span><span style="display:block;padding:8px 10px"><b>${w.n}</b><br><span class="small mut" style="font-weight:400">${w.d}</span></span></button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button value="cancel" class="pri">Done</button></div>`;dl.returnValue='';dl.showModal()}
+let FOC=null;
+function focusAside(n){const f=FOC||{};const left=f.end?Math.max(0,Math.round((f.end-Date.now())/1000)):0;
+  return `<aside style="display:grid;gap:14px;align-content:start;position:sticky;top:12px">
+  <div class="panel" style="text-align:center"><p class="small mut" style="margin:0">${f.brk?'Break':'Focus'} time</p><p id="ftime" style="font-size:44px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</p>
+  <div class="row" style="justify-content:center;gap:6px">${[25,45,60].map(m=>`<button class="sm ${f.len===m&&!f.brk?'pri':''}" data-act="fstart" data-m="${m}">${m} min</button>`).join('')}</div>
+  <p class="small mut" style="margin:10px 0 0" id="fstat">${f.away?`You left this page ${f.away} time${f.away>1?'s':''}.`:'Stay on this page; we’ll notice if you wander off.'}</p>
+  <button style="margin-top:10px;width:100%" data-act="fend">End session</button></div>
+  <div class="panel"><h3 style="margin-bottom:4px">Stuck? Ask a doubt</h3><p class="small mut" style="margin:0 0 8px">The AI reads this note and answers here, so you don't need to leave.</p>
+  ${sample?`<div id="msgs" style="display:grid;gap:12px;max-height:46vh;overflow:auto">${msgsHTML()}</div><form id="stf" data-f="studio" style="margin-top:10px"><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><textarea id="st-in" name="m" style="min-height:46px;height:46px" placeholder="e.g. Why do we square the errors?"></textarea><button class="pri" id="st-send">Ask</button><button type="button" id="st-stop" data-act="stop" style="display:none">Stop</button></div></form>`:'<p class="small mut">AI isn’t available in this view.</p>'}</div>
+  <p class="small mut">Tip: turn on Do Not Disturb on your phone and laptop too. A website can't silence other apps.</p></aside>`;
+}
+let fTick=null;
+function startFocus(id){FOC={id,len:0,end:0,away:0,started:Date.now(),focused:0};ui.focus=id;if(ui.st.note!==id){ui.st.note=id;ui.st.src=null;ui.st.msgs=[]}ui.st.agent='simple';document.body.classList.add('focusing');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}render.force=1;render();render.force=0;scrollTo(0,0)}
+function endFocus(){if(!FOC)return;clearInterval(fTick);const mins=Math.round((FOC.focused+(FOC.end&&!FOC.brk?Math.min(Date.now(),FOC.end)-FOC.seg:0))/60000);const away=FOC.away;FOC=null;ui.focus='';document.body.classList.remove('focusing');try{if(document.fullscreenElement)document.exitFullscreen()}catch{}render();toast(`Session ended: ${mins} min focused${away?`, left the page ${away}×`:', no distractions'} 👏`);if(mins>=5)touchDay()}
+function tickFocus(){if(!FOC)return;const el=$('#ftime');const left=Math.max(0,Math.round((FOC.end-Date.now())/1000));if(el)el.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(fTick);if(!FOC.brk){FOC.focused+=FOC.end-FOC.seg;FOC.brk=1;FOC.seg=Date.now();FOC.end=Date.now()+5*60000;fTick=setInterval(tickFocus,1000);toast('🎉 Focus block done! Take a 5-minute break.');render.force=1;render();render.force=0}else{FOC.brk=0;FOC.end=0;toast('Break over. Start another block when ready.');render.force=1;render();render.force=0}}}
 function vProfile(){
   const mineL=Object.values(mine?.notes||{}).filter(n=>!n.del).map(n=>NOTE.get(n.id)).filter(Boolean),rs=mineL.map(n=>RAT[n.id]).filter(Boolean),cnt=rs.reduce((s,r)=>s+r.n,0),av=cnt?rs.reduce((s,r)=>s+r.sum,0)/cnt:0,help=rs.reduce((s,r)=>s+r.help,0);
   return `<section class="banner" style="background:linear-gradient(160deg,var(--ind),var(--indD))"><div class="wrap row" style="gap:18px">${avatar(mine.h).replace('class="av"','class="av" style="width:72px;height:72px;font-size:30px;background:'+PAL[hsh(mine.h)%PAL.length]+'"')}<div><h1 style="margin:0">@${esc(mine.h)}</h1><p style="margin:4px 0 0;color:#dcd9ff">${esc(MJ[mine.major]?.name||'Another major')}${mine.major2?' + '+esc(MJ[mine.major2]?.name||'another major'):''} · Class of ${esc(mine.batch)}</p></div></div></section>
@@ -847,6 +876,7 @@ function render(){
   else h=vMissing();
   if(r==='upload'&&s==='in'&&$('#upf')){refreshFiles();return}
   if(r==='studio'&&s==='in'&&$('#stf')){refreshFiles();return}
+  if(ui.focus&&r==='n-'+ui.focus&&$('#stf')&&$('#ftime')&&!render.force){return}
   if(r.startsWith('edit-')&&s==='in'&&$('#edf')){refreshFiles();return}
   if(r==='about'&&ui.aboutEdit&&$('[data-ab]'))return;
   if(r.startsWith('deck-')&&s==='in'&&$('#slide')&&ui.deck.playing)return;
@@ -859,7 +889,7 @@ function render(){
 }
 let lastRoute='';
 function wmURL(){const t=`@${mine.h} · Krea Notes Hub · ${new Date().toLocaleDateString()}`;return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='20' y='120' transform='rotate(-22 170 100)' fill='%23807aa8' fill-opacity='0.16' font-family='sans-serif' font-size='15' font-weight='700'>${t.replace(/[<>&'"]/g,'')}</text></svg>`).replace(/%2523/g,'%23')}")`}
-function onRoute(){document.querySelectorAll('details.more[open]').forEach(d=>d.open=false);const r=location.hash.slice(1);if(r!==lastRoute){ui.more={};if(!(ui.chap&&r==='n-'+ui.chap.nid))ui.chap=null;if(lastRoute.startsWith('deck-'))stopTalk();if(lastRoute==='studio'&&ui.st.busy)ui.st.ctl?.abort();lastRoute=r;ui.type=ui.yr=ui.prof='';ui.preview=false;ui.files=[];$('#app').innerHTML='';render();scrollTo(0,0)}}
+function onRoute(){if(FOC&&location.hash!=='#n-'+FOC.id){endFocus()}document.querySelectorAll('details.more[open]').forEach(d=>d.open=false);const r=location.hash.slice(1);if(r!==lastRoute){ui.more={};if(!(ui.chap&&r==='n-'+ui.chap.nid))ui.chap=null;if(lastRoute.startsWith('deck-'))stopTalk();if(lastRoute==='studio'&&ui.st.busy)ui.st.ctl?.abort();lastRoute=r;ui.type=ui.yr=ui.prof='';ui.preview=false;ui.files=[];$('#app').innerHTML='';render();scrollTo(0,0)}}
 
 /* ---------- markdown ---------- */
 function mdHTML(t){
@@ -1008,6 +1038,11 @@ document.addEventListener('click',async e=>{
   if(a==='showall'){SHOWALL=!SHOWALL;try{localStorage.setItem('kn-all',SHOWALL?'1':'0')}catch{}render()}
   if(a==='allcourses'){ui.allCourses=true;render()}
   if(a==='closecel'){document.querySelector('.celebrate')?.remove()}
+  if(a==='themes')openThemes();
+  if(a==='wall'){WALL=b.dataset.w;try{localStorage.setItem('kn-wall',WALL)}catch{}applyWall();document.querySelectorAll('[data-act=wall]').forEach(x=>x.style.outline=x.dataset.w===WALL?'3px solid var(--pri)':'')}
+  if(a==='focus')startFocus(b.dataset.n);
+  if(a==='fstart'){const m=+b.dataset.m;if(FOC.end&&!FOC.brk)FOC.focused+=Date.now()-FOC.seg;FOC.len=m;FOC.brk=0;FOC.seg=Date.now();FOC.end=Date.now()+m*60000;clearInterval(fTick);fTick=setInterval(tickFocus,1000);render.force=1;render();render.force=0}
+  if(a==='fend')endFocus();
   if(a==='mode'){MODE=b.dataset.m;try{localStorage.setItem('kn-mode',MODE)}catch{}location.hash=MODE==='contribute'?'#contribute':'#home';render()}
   if(a==='lb'){ui.lb=b.dataset.t;render()}
   if(a==='lbgo'){ui.lb=b.dataset.t;location.hash='#leaders'}
@@ -1134,10 +1169,10 @@ document.addEventListener('contextmenu',e=>{if(inProt(e.target)){e.preventDefaul
 ['copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(inProt(e.target)||inProt(document.getSelection()?.anchorNode?.parentElement)){e.preventDefault();toast('Copying notes is turned off.')}}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['p','s'].includes(e.key.toLowerCase())){e.preventDefault();toast('Printing and saving are turned off. Read notes here on your device.')}});
 window.addEventListener('blur',()=>document.body.classList.add('away'));window.addEventListener('focus',()=>document.body.classList.remove('away'));
-document.addEventListener('visibilitychange',()=>document.body.classList.toggle('away',document.hidden));
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('away',document.hidden);if(FOC&&document.hidden){FOC.away++}else if(FOC&&!document.hidden){toast('Welcome back. Your timer kept running. 🎧');const s_=$('#fstat');if(s_)s_.textContent=`You left this page ${FOC.away} time${FOC.away>1?'s':''}.`}});
 window.addEventListener('beforeprint',()=>toast('Printing is turned off.'));
 window.addEventListener('hashchange',onRoute);
-render();
+applyWall();render();
 
 /* ---------- connect ---------- */
 (async()=>{
