@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krea Notes Hub</title>
-<meta name="claude:search" content="A student-run note-sharing web app for Krea University, organised by major and course. Students pick an anonymous username, confirm a Krea email, then browse, search, upload (PDF, Word, PowerPoint, images, Markdown), rate and comment on notes, use a Study helper with AI assistants that turn handwriting into typed notes, simplify, expand, draw diagrams and make quizzes, watch narrated slide "talklets", split PDFs into chapters with study-time estimates and progress tracking, read premium AI-compiled master notes per course, track progress with checklists, switch between studying and contributing, and climb per-major leaderboards with streaks and coins, flag mistakes to uploaders, and post requests. Moderators approve uploads with an AI checklist review. It looks like an illustrated library: an indigo reading-room hero with a bookshelf of colour-coded course spines and index-card notes.">
+<meta name="claude:search" content="A student-run note-sharing web app for Krea University, organised by major and course. Students pick an anonymous username, confirm a Krea email, then browse, search, upload (PDF, Word, PowerPoint, images, Markdown), rate and comment on notes, use a Study helper with AI assistants that turn handwriting into typed notes, simplify, expand, draw diagrams and make quizzes, watch narrated slide talklets, split PDFs into chapters with study-time estimates and progress tracking, read premium AI-compiled master notes per course, track progress with checklists, switch between studying and contributing, and climb per-major leaderboards with streaks and coins, flag mistakes to uploaders, and post requests. Moderators approve uploads with an AI checklist review. It looks like an illustrated library: an indigo reading-room hero with a bookshelf of colour-coded course spines and index-card notes.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <style>
 /* VOICE: a friendly senior's study shelf, warm and quick to scan.
    IDEA: a library reading room: majors are shelves, courses are book spines, notes are index cards.
@@ -105,15 +104,13 @@ body.away .protect{filter:blur(16px)}
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" defer></script>
 <script>
 {
 const ALLOWED=['krea.ac.in','krea.edu.in'];
 const TYPES=['Lecture notes','Summary / cheat sheet','Problem set solutions','Exam prep','Reading notes','Lab notes'];
 const REASONS=['Wrong course','Low quality','Copyright','Offensive','Academic integrity concern'];
 const REJECT=['Not clear enough','Wrong course','Looks like an exam paper or answer key','Copyright concern','Duplicate of another note','Description doesn’t match the notes'];
-const LIB={mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',jszip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',mermaid:'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'};
+const LIB={mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',jszip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',mermaid:'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',katex:'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js',katexar:'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js'};
 const AG=[
 {k:'tidy',n:'Tidy and transcribe',d:'Turns scanned, handwritten or messy pages into clean typed notes.',q:['Transcribe and tidy these notes','Fix the structure and add headings'],p:'Turn the source notes into clean, well-organised Markdown study notes. Keep every fact from the source. Use headings, bullet points and LaTeX for maths. Where handwriting or a scan is unreadable or something looks wrong, write [unclear] or [check: ...] rather than guessing.'},
 {k:'simple',n:'Explain simply',d:'Rewrites hard parts in plain language with analogies and examples.',q:['Explain these notes simply','What are the 5 key ideas here?'],p:'Make the source notes easy to understand for a student seeing the topic for the first time. Use plain language, define every technical term, add short analogies and everyday examples, and keep the original structure.'},
@@ -176,7 +173,7 @@ const loaded$={};const loadLib=k=>loaded$[k]??=new Promise((ok,no)=>{const s=doc
 
 let db=null,user=null,assets=null,sample=null,me={},uid=null,admin=false,fixed='',err='';
 let users={},mod=blankMod(),topics={},apps={},myApp=null,mine=null,mineReady=false,modReady=false,loaded=false,saved=new Set(),savedReady=false;
-let COURSES=new Map(BASE),NOTES=[],NOTE=new Map(),RAT={},COMMENTS={},REPORTS=[],REQS={},FIXES={},POSTS=[],BOOST={},REPLIES={},DECKS={};let tts=null,ttsHooked=false,dict=null,micFor='';let CH={},PROG={},progReady=false,mcp=null;let MODE='study';try{MODE=localStorage.getItem('kn-mode')||'study'}catch{}
+let COURSES=new Map(BASE),NOTES=[],NOTE=new Map(),RAT={},COMMENTS={},REPORTS=[],REQS={},FIXES={},POSTS=[],BOOST={},REPLIES={},DECKS={};let tts=null,ttsHooked=false,dict=null,micFor='';let CH={},PROG={},progReady=false,mcp=null;let PLAN={},planReady=false;let MODE='study';try{MODE=localStorage.getItem('kn-mode')||'study'}catch{}
 let ui={q:'',type:'',yr:'',sort:'new',prof:'',adminTab:'notes',upCourse:'',preview:false,files:[],busy:false,ckCourse:'',st:{agent:'tidy',note:'',files:[],msgs:[],src:null},copies:null,deck:{id:'',i:0,playing:false,rate:1,cap:true,gen:false,auto:false},reqTab:'req'};
 
 const nstat=n=>mod.no?.[n.id]&&!((n.resub||0)>(mod.no[n.id].at||0))?'no':mod.ok?.[n.id]?'ok':'pend';
@@ -220,16 +217,17 @@ function board(major){
   const rows=Object.entries(users).filter(([i,u])=>u?.h&&!mod.banned?.[i]).map(([i,u])=>{const ns=NOTES.filter(n=>n.uid===i&&(!major||COURSES.get(n.c)?.majors.some(x=>x.m===major)));let st=0,cnt=0,help=0;ns.forEach(n=>{const r=RAT[n.id];if(r){st+=r.sum;cnt+=r.n;help+=r.help}});const sk=streak(u.days);const pts=ns.length*10+st+help*3+Math.min(sk,30)*2;return {i,h:u.h,ns:ns.length,avg:cnt?st/cnt:0,cnt,help,sk,pts}}).filter(r=>r.ns||(!major&&r.sk)).sort((a,b)=>b.pts-a.pts);
   return rows;
 }
-function boardTable(rows,limit){const medal=['🥇','🥈','🥉'];return rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Student</th><th>Notes</th><th>Rating</th><th>Helpful</th><th>Streak</th><th>Coins</th></tr></thead><tbody>${rows.slice(0,limit).map((r,k)=>`<tr${r.i===uid?' style="background:var(--soft)"':''}><td><b>${medal[k]||k+1}</b></td><td><span class="row" style="gap:6px;flex-wrap:nowrap">${avatar(r.h)}<b>@${esc(r.h)}</b>${r.i===uid?' (you)':''}</span></td><td>${r.ns}</td><td>${r.cnt?r.avg.toFixed(1)+'★':'—'}</td><td>${r.help}</td><td>${r.sk?'🔥 '+r.sk+' day'+(r.sk>1?'s':''):'—'}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No contributors yet. Upload approved notes to get on the board.</div>'}
+function boardTable(rows,limit){const medal=['🥇','🥈','🥉'];return rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Student</th><th>Notes</th><th>Rating</th><th>Helpful</th><th>Streak</th><th>Coins</th></tr></thead><tbody>${rows.slice(0,limit).map((r,k)=>`<tr${r.i===uid?' style="background:var(--soft)"':''}><td><b>${medal[k]||k+1}</b></td><td><span class="row" style="gap:6px;flex-wrap:nowrap">${avatar(r.h)}<b>@${esc(r.h)}</b>${r.i===uid?' (you)':''}${weeklyTop().includes(r.i)?' 🏅':''}</span></td><td>${r.ns}</td><td>${r.cnt?r.avg.toFixed(1)+'★':'—'}</td><td>${r.help}</td><td>${r.sk?'🔥 '+r.sk+' day'+(r.sk>1?'s':''):'—'}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No contributors yet. Upload approved notes to get on the board.</div>'}
 function vLeaders(){const t=ui.lb||'';const rows=board(t),me_=rows.findIndex(r=>r.i===uid);
   return `<section class="banner" style="background:linear-gradient(160deg,var(--ind),var(--indD));padding-block:30px"><div class="wrap"><h1 style="margin:0">Leaderboard</h1><p style="color:#dcd9ff;margin:6px 0 0">Coins: 10 per approved note, plus every star your notes earn, 3 per “this helped me”, and 2 per day of your study streak (up to 30 days).</p></div></section>
-  <section class="wrap band"><div class="tabs"><button data-act="lb" data-t="" class="${t?'':'on'}">All majors</button>${MAJ.map(m=>`<button data-act="lb" data-t="${m.id}" class="${t===m.id?'on':''}">${m.name}</button>`).join('')}</div>${me_>=0?`<p class="status" style="background:var(--soft)">You're <b>#${me_+1}</b> with <b>${rows[me_].pts}</b> coins${rows[me_].sk?` and a 🔥 ${rows[me_].sk}-day streak`:''}.</p>`:''}${boardTable(rows,50)}</section>`}
+  <section class="wrap band"><div class="tabs"><button data-act="lb" data-t="" class="${t?'':'on'}">All majors</button>${MAJ.map(m=>`<button data-act="lb" data-t="${m.id}" class="${t===m.id?'on':''}">${m.name}</button>`).join('')}</div>${me_>=0?`<p class="status" style="background:var(--soft)">You're <b>#${me_+1}</b> with <b>${rows[me_].pts}</b> coins${rows[me_].sk?` and a 🔥 ${rows[me_].sk}-day streak`:''}${rows.length>1?`, ahead of <b>${Math.round((rows.length-1-me_)/(rows.length-1)*100)}%</b> of contributors`:''}.</p>`:''}<p class="small mut">🏅 marks this week's top 3 contributors (most notes approved in the last 7 days). Only three people get it each week.</p>${boardTable(rows,50)}</section>`}
 function vContribute(){
   const my=[...NOTE.values()].filter(n=>n.uid===uid),rows=board(''),me_=rows.find(r=>r.i===uid)||{pts:0,sk:streak(mine.days),help:0,avg:0,cnt:0};
   const flags=REPORTS.filter(r=>r.k==='error'&&my.some(n=>n.id===r.n)&&!FIXES[r.id]),reqs=POSTS.filter(p=>p.k==='req'&&!p.done&&(!p.c||[mine.major,mine.major2].includes(COURSES.get(p.c)?.majors[0]?.m))).slice(0,6);
   return `<section class="banner" style="background:linear-gradient(160deg,#c2410c,var(--coral));padding-block:30px"><div class="wrap"><h1 style="margin:0">Contributor dashboard</h1><p style="margin:6px 0 0">Your uploads, how they're doing, and where classmates need help.</p></div></section>
   <section class="wrap band"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">${[['🪙 Coins',me_.pts],['🔥 Streak',me_.sk+' days'],['📚 Uploads',my.length],['★ Avg rating',me_.cnt?me_.avg.toFixed(1):'—'],['👍 Helpful',me_.help],['🏆 Rank',rows.findIndex(r=>r.i===uid)+1||'—']].map(([k,v])=>`<div class="panel"><p class="small mut" style="margin:0">${k}</p><p style="font:700 30px Fraunces,serif;margin:4px 0 0">${v}</p></div>`).join('')}</div>
   ${flags.length?`<h2 style="margin-top:30px">Mistakes to fix (${flags.length})</h2>${flags.map(r=>`<div class="panel" style="margin-bottom:8px;border-color:var(--coral)"><a href="#n-${esc(r.n)}"><b>${esc(NOTE.get(r.n)?.t)}</b></a>: ${esc(r.msg)}</div>`).join('')}`:''}
+  ${rows.length>1&&rows.findIndex(r=>r.i===uid)>=0?`<p class="status" style="background:var(--soft);margin-top:20px">You're ahead of <b>${Math.round((rows.length-1-rows.findIndex(r=>r.i===uid))/(rows.length-1)*100)}%</b> of contributors. ${rows.findIndex(r=>r.i===uid)>0?`<b>${rows[rows.findIndex(r=>r.i===uid)-1].pts-me_.pts+1}</b> more coins to pass @${esc(rows[rows.findIndex(r=>r.i===uid)-1].h)}.`:'You\u2019re at the top!'}</p>`:''}
   <h2 style="margin-top:30px">Classmates are asking for</h2>${reqs.length?reqs.map(p=>`<div class="panel" style="margin-bottom:8px">${p.c?`<span class="chip">${esc(COURSES.get(p.c)?.name)}</span> `:''}${esc(p.t)} <span class="mut small">· ▲ ${BOOST[p.id]||0}</span> <a class="btn sm" href="#upload" data-act="upfor" data-c="${esc(p.c)}" style="min-height:32px">Upload for this</a></div>`).join(''):'<p class="mut">No open requests in your majors.</p>'}
   <h2 style="margin-top:30px">Your uploads</h2>${notesGrid(my.sort((a,b)=>b.at-a.at),'You haven’t uploaded anything yet. <a href="#upload">Upload your first notes</a>.')}</section>`;
 }
@@ -238,6 +236,30 @@ function continueBlock(){
   if(!started.length)return '';
   return `<section class="wrap band" style="padding-bottom:0"><h2>Continue learning</h2><div class="grid">${started.map(({n,pr})=>`<a class="card" href="#n-${esc(n.id)}" style="--tab:${col(COURSES.get(n.c)?.majors[0]?.m)};background-image:none"><span class="small mut">${esc(COURSES.get(n.c)?.name||'')}</span><h3>${esc(n.t)}</h3>${bar(pr.p)}<span class="small"><b>${Math.round(pr.p*100)}%</b> · ${pr.d} of ${pr.t} done</span></a>`).join('')}</div></section>`;
 }
+const weekKey=(t=Date.now())=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)};
+function savePlan(){if(planReady)db.collection('data/users/'+uid).doc('plan').set(PLAN).catch(()=>toast('Could not save your plan'))}
+function weekDone(){const wk=weekKey();return Object.values(PROG).filter(p=>p.d&&weekKey(p.d)===wk).length}
+function leftMins(cid){const fac=myFactor(),names=CH[cid]||[],all=notesFor(cid).flatMap(chaptersOf);if(names.length)return Math.round(names.reduce((a,nm)=>{const l=all.filter(c=>c.n.toLowerCase()===nm.toLowerCase());return a+(l.some(c=>PROG[c.key]?.d)||!l.length?0:Math.min(...l.map(c=>c.e)))},0)*fac);
+  const st=notesFor(cid).filter(n=>noteProg(n).d);return Math.round(st.reduce((a,n)=>a+estMin(n.w,n.pg,n.c)*(1-noteProg(n).p),0)*fac)}
+const daysTo=d=>Math.ceil((new Date(d+'T23:59:59')-Date.now())/864e5);
+function planPanel(cid){
+  const ex=PLAN.exam?.[cid],wh=PLAN.when?.[cid]||'',dl=ex?daysTo(ex):null,left=leftMins(cid);
+  return `<div class="panel"><h3>Exam and study plan</h3>
+  <label for="pl-d" style="margin-top:0">Exam date</label><input type="date" id="pl-d" data-act="examdate" data-c="${cid}" value="${esc(ex||'')}">
+  ${ex&&dl>=0?`<p class="small" style="margin:10px 0 0">⏳ <b>${dl===0?'Exam is today':dl+' day'+(dl>1?'s':'')+' to go'}</b>${left?` · about ${fmtMin(left)} of study left, so roughly <b>${fmtMin(Math.max(5,Math.ceil(left/Math.max(1,dl))))} a day</b>`:''}.</p>`:''}
+  <label for="pl-w">When and where will you study?</label><input id="pl-w" data-act="when" data-c="${cid}" maxlength="80" value="${esc(wh)}" placeholder="e.g. Mon and Thu, 7 pm, library">
+  <p class="small mut" style="margin:6px 0 0">Writing down when and where makes you far more likely to actually do it. We'll remind you on your home page.</p></div>`;
+}
+function todayBlock(){
+  const sk=streak(mine?.days),studiedToday=!!mine?.days?.[dayKey()],goal=PLAN.goal?.wk===weekKey()?PLAN.goal.n:0,done=weekDone();
+  const ex=Object.entries(PLAN.exam||{}).map(([c,d])=>({c,d,n:daysTo(d)})).filter(x=>x.n>=0&&COURSES.get(x.c)).sort((a,b)=>a.n-b.n).slice(0,3);
+  const tips=!PLAN.tour?`<div class="panel" style="border-color:var(--pri)"><div class="row"><h3 style="margin:0">New here? Three quick tips</h3><span class="sp"></span><button class="sm" data-act="tour">Got it</button></div><ol class="small" style="margin:10px 0 0;padding-left:1.2em"><li><b>Find a course</b> with the search bar, or take a book off the shelf.</li><li><b>Tick off chapters</b> as you study: your progress, streak and time estimates update.</li><li><b>Stuck?</b> Press “Improve with Study helper” on any note to get it explained simply.</li></ol></div>`:'';
+  return `<section class="wrap" style="padding-top:22px;display:grid;gap:14px">${tips}<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+  <div class="panel"><h3 style="margin-bottom:4px">${sk?`🔥 ${sk}-day streak`:'Start a streak today'}</h3><p class="small mut" style="margin:0">${sk&&!studiedToday?'Study one chapter today to keep it alive.':studiedToday?'You studied today. Nice work.':'Tick off one chapter or upload a note to begin.'}</p></div>
+  <div class="panel"><h3 style="margin-bottom:6px">This week's goal</h3>${goal?`${bar(Math.min(1,done/goal),done>=goal?'var(--ok)':'var(--pri)')}<p class="small" style="margin:6px 0 0"><b>${done} of ${goal}</b> items done${done>=goal?' · 🎉 goal reached!':''} <button class="sm" data-act="goal" style="min-height:28px">Change</button></p>`:`<p class="small mut" style="margin:0 0 8px">Commit to a number of chapters or notes this week.</p><div class="row" style="gap:6px">${[3,5,8].map(n=>`<button class="sm" data-act="setgoal" data-n="${n}">${n} items</button>`).join('')}</div>`}</div>
+  <div class="panel"><h3 style="margin-bottom:6px">Coming up</h3>${ex.length?ex.map(x=>`<p class="small" style="margin:0 0 6px"><a href="#course-${x.c}"><b>${esc(COURSES.get(x.c).name)}</b></a>: ${x.n?x.n+' day'+(x.n>1?'s':''):'today'}${PLAN.when?.[x.c]?`<br><span class="mut">Your plan: ${esc(PLAN.when[x.c])}</span>`:''}</p>`).join(''):'<p class="small mut" style="margin:0">Add exam dates on a course page to get a countdown and a daily study target.</p>'}</div></div></section>`;
+}
+function weeklyTop(){const wk=Date.now()-7*864e5,c={};NOTES.forEach(n=>{const t=mod.ok?.[n.id];if(t&&t>wk)c[n.uid]=(c[n.uid]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
 function saveProg(){touchDay();if(progReady)db.collection('data/users/'+uid).doc('progress').set({ids:PROG}).catch(()=>toast('Could not save your progress'))}
 const handle=id=>users[id]?.h||users[id]?.name||'krea-student';
 const pv=()=>okEmail(me.email);
@@ -274,13 +296,13 @@ function nav(){
 function noteCard(n){
   const c=COURSES.get(n.c),m=c?.majors[0]?.m,r=RAT[n.id],st=nstat(n);
   return `<a class="card" href="#n-${esc(n.id)}" style="--tab:${col(m)}">
-  <div class="row" style="gap:6px"><span class="chip">${esc(n.type||'Notes')}</span>${st==='pend'?'<span class="chip" style="color:#b86a00">Awaiting review</span>':''}${st==='no'?'<span class="chip" style="color:var(--bad)">Not approved</span>':''}${n.hidden?'<span class="chip" style="color:var(--bad)">Hidden</span>':''}${n.ai?'<span class="chip">✨ AI-assisted</span>':''}</div>
+  <div class="row" style="gap:6px"><span class="chip">${esc(n.type||'Notes')}</span>${st==='pend'?'<span class="chip" style="color:#b86a00">Awaiting review</span>':''}${st==='no'?'<span class="chip" style="color:var(--bad)">Not approved</span>':''}${n.hidden?'<span class="chip" style="color:var(--bad)">Hidden</span>':''}${n.ai?'<span class="chip">✨ AI-assisted</span>':''}${st==='ok'?'<span class="chip" style="color:var(--ok)">✓ Reviewed</span>':''}${weeklyTop().includes(n.uid)?'<span class="chip">🏅 Top contributor</span>':''}</div>
   <h3>${esc(n.t)}</h3><div class="small" style="font-weight:700;color:${col(m)}">${esc(c?.name||'Unknown course')}</div>
   <div class="meta">${esc([n.term,n.yr].filter(Boolean).join(', '))}${n.prof?' · '+esc(n.prof):''}</div>
   <div class="small">${stars(avg(n.id),r?.n)}${r?.help?` · ${r.help} found helpful`:''}</div>${n.w||n.pg?`<div class="meta">⏱ about ${fmtMin(Math.round(estMin(n.w,n.pg,n.c)*myFactor()))} to study${chaptersOf(n).length?` · ${chaptersOf(n).length} chapters`:''}</div>`:''}
   ${(()=>{const p=noteProg(n);return p.d?`${bar(p.p)}<span class="small">${Math.round(p.p*100)}% done</span>`:''})()}<div class="foot">${avatar(handle(n.uid))}@${esc(handle(n.uid))}<span class="sp"></span><span class="mut">${when(n.at)}</span></div></a>`;
 }
-const notesGrid=(l,empty)=>l.length?`<div class="grid">${l.map(noteCard).join('')}</div>`:`<div class="empty">${empty}</div>`;
+let gridN=0;const notesGrid=(l,empty)=>{if(!l.length)return `<div class="empty">${empty}</div>`;const k=gridN++,lim=(ui.more||{})[k]||12;return `<div class="grid">${l.slice(0,lim).map(noteCard).join('')}</div>${l.length>lim?`<div style="text-align:center;margin-top:16px"><button data-act="more" data-k="${k}" data-n="${lim+12}">Show ${Math.min(12,l.length-lim)} more (${l.length-lim} left)</button></div>`:''}`};
 function norm(s){return String(s).toLowerCase().replace(/[–—\-:,()]/g,' ').split(/\s+/).filter(Boolean).map(w=>({i:'1',ii:'2',iii:'3'}[w]||w))}
 function match(q,text){const qs=norm(q),ws=norm(text);return qs.length&&qs.every(t=>ws.some(w=>w.startsWith(t)))}
 function searchResults(){
@@ -317,6 +339,7 @@ function vHome(){
   <div class="stats"><div><b>${NOTES.length}</b><span>notes shared</span></div><div><b>${COURSES.size}</b><span>courses</span></div><div><b>${contributors}</b><span>contributors</span></div></div></div>
   <div>${shelfSVG()}</div></div></section>
   <section class="wrap" style="padding-top:22px"><a href="#first" class="panel row" style="text-decoration:none;border-color:var(--coral);gap:14px"><span style="font-size:28px">✍️</span><span><b>Your own notes come first.</b> <span class="mut">Nothing beats writing and understanding your own notes in class. We're your backup.</span></span><span class="sp"></span><span style="color:var(--coral);font-weight:800">Read why →</span></a></section>
+  ${todayBlock()}
   ${continueBlock()}
   <section class="wrap band"><h2>Browse by major</h2><div class="grid">${MAJ.map(m=>{const ids=new Set([...COURSES.values()].filter(c=>c.majors.some(x=>x.m===m.id)).map(c=>c.id));const n=NOTES.filter(x=>ids.has(x.c)).length;return `<a class="mcard" href="#major-${m.id}" style="background:${col(m.id)}">${MOTIF[m.id]}<h3>${m.name}</h3><p>${m.blurb}</p><span class="n">${ids.size} courses · ${n} notes →</span></a>`}).join('')}</div></section>
   ${my.length?`<section class="wrap"><h2>Your courses</h2><div class="row">${my.map(c=>`<a class="chip" href="#course-${c.id}" style="padding:9px 14px;text-decoration:none;background:var(--card);border:1.5px solid var(--line)"><span class="av" style="background:${col(c.majors[0].m)};width:10px;height:10px"></span>${esc(c.name)} <span class="mut">${notesFor(c.id).length}</span></a>`).join('')}</div></section>`:''}
@@ -344,7 +367,7 @@ function coverage(cid){
   return list.map(t=>{const k=cnt(t);return `<div class="topic"><span>${esc(t)}</span><span style="color:${k?'var(--ok)':'var(--mut)'}">${k?k+' ✓':'needed'}</span></div>`}).join('')+(extra.length?`<p class="small mut" style="margin-top:10px">Also covered: ${extra.map(esc).join(', ')}</p>`:'');
 }
 function vCourse(cid){
-  const c=COURSES.get(cid);if(!c)return vMissing();
+  const c=COURSES.get(cid);if(!c)return vMissing();ui.lastCourse=cid;
   const m=c.majors[0].m,pre=(PRE[c.name]||[]).map(n=>COURSES.get(slug(n))).filter(Boolean),nexts=[...COURSES.values()].filter(x=>(PRE[x.name]||[]).includes(c.name));
   const rel=(REL.find(g=>g.includes(c.name))||[]).filter(n=>n!==c.name).map(n=>COURSES.get(slug(n))).filter(Boolean);
   let l=notesFor(cid);const yrs=[...new Set(l.map(n=>n.yr).filter(Boolean))].sort().reverse();
@@ -361,14 +384,14 @@ function vCourse(cid){
   <select data-ui="prof" style="width:auto"><option value="">All professors</option>${[...new Set([...(FAC[m]||[]),...notesFor(cid).map(n=>n.prof).filter(Boolean)])].map(p=>`<option ${ui.prof===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
   <select data-ui="sort" style="width:auto"><option value="new">Newest</option><option value="top" ${ui.sort==='top'?'selected':''}>Highest rated</option></select></div>
   ${notesGrid(l,notesFor(cid).length?'No notes match these filters.':'No notes yet. Be the first to help your batch.')}</div>
-  <aside style="display:grid;gap:16px;align-content:start">${masterPanel(cid)}${progressPanel(cid)}<div class="panel"><h3>What's covered</h3>${coverage(cid)}</div>
+  <aside style="display:grid;gap:16px;align-content:start">${planPanel(cid)}${masterPanel(cid)}${progressPanel(cid)}<div class="panel"><h3>What's covered</h3>${coverage(cid)}</div>
   <div class="panel"><h3>Need notes here?</h3><p class="small mut">${REQS[cid]||0} student${REQS[cid]===1?'':'s'} asked for notes for this course.</p><button data-act="req" data-c="${cid}">${asked?'Withdraw my request':'Request notes'}</button></div>
   ${pre.length||nexts.length?`<div class="panel"><h3>Usual order</h3>${pre.length?`<p class="small">Take first: ${pre.map(x=>`<a href="#course-${x.id}">${esc(x.name)}</a>`).join(', ')}</p>`:''}${nexts.length?`<p class="small">Leads to: ${nexts.map(x=>`<a href="#course-${x.id}">${esc(x.name)}</a>`).join(', ')}</p>`:''}<p class="small mut">Check exact prerequisites with your advisor.</p></div>`:''}
   ${rel.length?`<div class="panel"><h3>Related courses</h3>${rel.map(x=>`<p class="small"><a href="#course-${x.id}">${esc(x.name)}</a> (${notesFor(x.id).length})</p>`).join('')}</div>`:''}</aside></div></section>`;
 }
 function fileBlock(f,fi,nid){
   const u='/_blob/'+encodeURIComponent(f.a),n=esc(f.n||'file');
-  if(/^image\//.test(f.ct))return `<figure style="margin:0 0 18px"><img src="${u}" alt="${n}" draggable="false" style="max-width:100%;border-radius:14px;border:1.5px solid var(--line)"><figcaption class="small mut">${n}</figcaption></figure>`;
+  if(/^image\//.test(f.ct))return `<figure style="margin:0 0 18px"><img src="${u}" alt="${n}" draggable="false" loading="lazy" decoding="async" style="max-width:100%;border-radius:14px;border:1.5px solid var(--line)"><figcaption class="small mut">${n}</figcaption></figure>`;
   if(f.ct==='application/pdf'){const sel=ui.chap&&ui.chap.nid===nid&&ui.chap.fi===fi?ui.chap:null;return `<div style="margin-bottom:18px"><p class="small mut" style="margin:0 0 6px">📄 ${n}${sel?` · <b>${esc(sel.n)}</b> (pages ${sel.from}–${sel.to}) <button class="sm" data-act="allpages">Show all pages</button>`:''}</p><div data-pdf="${esc(f.a)}" data-from="${sel?sel.from:1}" data-to="${sel?sel.to:9999}"><p class="mut">Loading pages…</p></div></div>`}
   if(/^video\//.test(f.ct))return `<figure style="margin:0 0 18px"><video src="${u}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" style="width:100%;border-radius:14px;background:#000"></video><figcaption class="small mut">🎬 ${n}</figcaption></figure>`;
   if(f.k==='code'||f.k==='sheet')return `<div style="margin-bottom:18px"><p class="small mut" style="margin:0 0 6px">${f.k==='code'?'💻':'📊'} ${n}</p><div class="card md" data-raw="${esc(f.a)}" data-kind="${f.k}" data-name="${n}" style="background-image:none"><p class="mut">Loading…</p></div></div>`;
@@ -410,10 +433,11 @@ function vNote(id){
 }
 function aiBox(a){return `<div class="ai"><b class="v-${esc(a.verdict)}">AI check: ${a.verdict==='approve'?'looks good':a.verdict==='reject'?'probably reject':'needs a human look'}</b> · clarity ${esc(a.clarity)}/5${a.relevant===false?' · <b style="color:var(--bad)">off-topic?</b>':''}${a.descriptionMatches===false?' · description doesn’t match':''}<br>${esc(a.summary||'')}${(a.covered||[]).length?`<br><span class="mut">Covers: ${a.covered.map(esc).join(', ')}</span>`:''}${(a.issues||[]).length?`<br><span style="color:var(--bad)">${a.issues.map(esc).join(' · ')}</span>`:''}</div>`}
 function vUpload(){
+  if(!ui.upCourse&&ui.lastCourse)ui.upCourse=ui.lastCourse;
   const opts=MAJ.map(m=>`<optgroup label="${m.name}">${[...COURSES.values()].filter(c=>c.majors[0].m===m.id).map(c=>`<option value="${c.id}" ${ui.upCourse===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('');
   const y=new Date().getFullYear(),yrs=[];for(let i=y+1;i>=2019;i--)yrs.push(`${i-1}–${String(i).slice(2)}`);
   return `<section class="banner" style="background:linear-gradient(160deg,var(--ind),var(--indD));padding-block:30px"><div class="wrap"><h1 style="margin:0">Upload notes</h1><p style="color:#dcd9ff;margin:6px 0 0">PDF, Word, PowerPoint, images or typed notes. Moderators review each upload before everyone sees it.</p></div></section>
-  <section class="wrap band" style="max-width:820px"><form data-f="upload" id="upf" class="panel">
+  <section class="wrap band" style="max-width:820px"><p class="status" style="background:var(--soft);margin-top:0">💡 <b>Tips for notes that get approved fast:</b> pick the right course, write a short honest description, tick the topics you cover, and name the chapters in long PDFs.</p><form data-f="upload" id="upf" class="panel">
   <label for="u-c">Course</label><select id="u-c" name="c" required><option value="">Choose a course</option>${opts}</select>
   <label for="u-t">Title</label><input id="u-t" name="t" required maxlength="120" placeholder="e.g. Weeks 1–4 summary with worked examples"><p id="dup" class="small" style="color:var(--bad);margin:6px 0 0"></p>
   <label>Files</label>${assets?`<div class="drop" id="drop"><p style="margin:0 0 4px;font-weight:700">Drop files here</p><p class="small mut" style="margin:0 0 12px">PDF, Word, PowerPoint, Excel or CSV, images, videos (up to 30 MB), Jupyter notebooks, code files, Markdown or text</p><input type="file" id="u-f" multiple style="max-width:360px;margin:0 auto;background:var(--card)"><br>${mcp?'<button type="button" class="sm" data-act="gdrive" data-t="up" style="margin-top:10px">Import from Google Drive</button>':''}</div><div id="flist" class="small" style="margin-top:8px"></div>`:`<p class="status pend">File uploads aren't available for your account on this page. Paste a Google Drive or Notion link below, or type your notes.</p>`}
@@ -747,8 +771,9 @@ function vGate(s){
   if(s==='onboard')return box(`<h1>Welcome to Krea Notes Hub</h1><p class="lead">Notes here are only for Krea students. Pick a username; other students see that, never your email.</p><p class="lead" style="font-size:16px">✍️ A reminder before you start: nothing beats writing your own notes in class. We're your backup.</p>${card(onboardForm(false))}`);
   if(s==='pending')return box(`<h1>Almost there, @${esc(mine.h)}</h1><p class="lead">A student moderator will confirm your Krea email, usually within a day. This page opens by itself once you're approved.</p><details style="color:#fff"><summary>Edit my details</summary>${card(onboardForm(true))}</details>`);
 }
+let rq=0;function soon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 function render(){
-  nav();const s=stage(),r=location.hash.slice(1)||'home';let h;
+  nav();gridN=0;const s=stage(),r=location.hash.slice(1)||'home';let h;
   if(s!=='in')h=vGate(s);
   else if(r==='home')h=vHome();
   else if(r.startsWith('major-'))h=vMajor(r.slice(6));
@@ -784,14 +809,14 @@ function render(){
 }
 let lastRoute='';
 function wmURL(){const t=`@${mine.h} · Krea Notes Hub · ${new Date().toLocaleDateString()}`;return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='20' y='120' transform='rotate(-22 170 100)' fill='%23807aa8' fill-opacity='0.16' font-family='sans-serif' font-size='15' font-weight='700'>${t.replace(/[<>&'"]/g,'')}</text></svg>`).replace(/%2523/g,'%23')}")`}
-function onRoute(){const r=location.hash.slice(1);if(r!==lastRoute){if(!(ui.chap&&r==='n-'+ui.chap.nid))ui.chap=null;if(lastRoute.startsWith('deck-'))stopTalk();if(lastRoute==='studio'&&ui.st.busy)ui.st.ctl?.abort();lastRoute=r;ui.type=ui.yr=ui.prof='';ui.preview=false;ui.files=[];$('#app').innerHTML='';render();scrollTo(0,0)}}
+function onRoute(){const r=location.hash.slice(1);if(r!==lastRoute){ui.more={};if(!(ui.chap&&r==='n-'+ui.chap.nid))ui.chap=null;if(lastRoute.startsWith('deck-'))stopTalk();if(lastRoute==='studio'&&ui.st.busy)ui.st.ctl?.abort();lastRoute=r;ui.type=ui.yr=ui.prof='';ui.preview=false;ui.files=[];$('#app').innerHTML='';render();scrollTo(0,0)}}
 
 /* ---------- markdown ---------- */
 function mdHTML(t){
   if(!window.marked||!window.DOMPurify)return `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
   return DOMPurify.sanitize(marked.parse(String(t)),{FORBID_TAGS:['style','iframe','form','input','script'],FORBID_ATTR:['style']});
 }
-function mathify(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch{}el.querySelectorAll('a[href]').forEach(a=>{if(!/^https:\/\//.test(a.getAttribute('href')))a.removeAttribute('href');else{a.target='_blank';a.rel='noopener'}});el.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';if(!/^(\/_blob\/|data:image\/)/.test(s))i.remove()})}
+function mathify(el){if(!window.renderMathInElement&&/\$/.test(el.textContent)){if(!document.getElementById('kx')){const l=document.createElement('link');l.id='kx';l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';document.head.appendChild(l)}loadLib('katex').then(()=>loadLib('katexar')).then(()=>{if(el.isConnected)mathify(el)}).catch(()=>{})}if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch{}el.querySelectorAll('a[href]').forEach(a=>{if(!/^https:\/\//.test(a.getAttribute('href')))a.removeAttribute('href');else{a.target='_blank';a.rel='noopener'}});el.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';if(!/^(\/_blob\/|data:image\/)/.test(s))i.remove()})}
 const mdCache={};
 async function blobText(a,max=400000){if(!(a in mdCache)){const res=await fetch('/_blob/'+encodeURIComponent(a));if(!res.ok)throw new Error('load');mdCache[a]=(await res.text()).slice(0,max)}return mdCache[a]}
 function hydrate(){
@@ -799,7 +824,7 @@ function hydrate(){
   if(r.startsWith('deck-')&&DECKS[ui.deck.id]){paintSlide();if(ui.deck.auto){ui.deck.auto=false;playTalk()}}
   if(r==='upload')fillChList();
   if(r==='studio'&&ui.st.pend){const q=ui.st.pend;ui.st.pend='';setTimeout(()=>stSend(q),50)}
-  document.querySelectorAll('[data-pdf]').forEach(async el=>{try{await loadLib('pdfw');await loadLib('pdf');const buf=await (await fetch('/_blob/'+encodeURIComponent(el.dataset.pdf))).arrayBuffer();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;el.innerHTML='';const W=Math.min(el.clientWidth||800,1000);const p0=Math.max(1,+el.dataset.from||1),p1=Math.min(pdf.numPages,+el.dataset.to||9999,p0+79);for(let p=p0;p<=p1;p++){if(!el.isConnected)return;const pg=await pdf.getPage(p),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:W/v0.width*Math.min(devicePixelRatio||1,2)}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.cssText='width:100%;display:block;margin-bottom:10px;border-radius:8px;box-shadow:0 2px 10px #0002;background:#fff';el.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}catch{el.innerHTML='<p class="mut">Couldn’t show this PDF.</p>'}});
+  document.querySelectorAll('[data-pdf]').forEach(async el=>{try{await loadLib('pdfw');await loadLib('pdf');const buf=await (await fetch('/_blob/'+encodeURIComponent(el.dataset.pdf))).arrayBuffer();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;el.innerHTML='';const W=Math.min(el.clientWidth||800,1000);const p0=Math.max(1,+el.dataset.from||1),p1=Math.min(pdf.numPages,+el.dataset.to||9999,p0+199);const first=await pdf.getPage(p0),ratio=first.getViewport({scale:1}).height/first.getViewport({scale:1}).width;const io=new IntersectionObserver(async(ents)=>{for(const en of ents){if(!en.isIntersecting||en.target.dataset.done)continue;en.target.dataset.done=1;io.unobserve(en.target);try{const pg=await pdf.getPage(+en.target.dataset.p),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:W/v0.width*Math.min(devicePixelRatio||1,2)}),cv=en.target;cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}catch{}}},{rootMargin:'600px 0px'});for(let p=p0;p<=p1;p++){const cv=document.createElement('canvas');cv.dataset.p=p;cv.width=10;cv.height=Math.round(10*ratio);cv.setAttribute('aria-label','Page '+p);cv.style.cssText=`width:100%;aspect-ratio:1/${ratio.toFixed(4)};height:auto;display:block;margin-bottom:10px;border-radius:8px;box-shadow:0 2px 10px #0002;background:#fff`;el.appendChild(cv);io.observe(cv)}}catch{el.innerHTML='<p class="mut">Couldn’t show this PDF.</p>'}});
   if(r.startsWith('n-')){const n=NOTE.get(r.slice(2));const el=document.querySelector('[data-mdtext]');if(el&&n?.md){el.innerHTML=mdHTML(n.md);mathify(el)}}
   if(r.startsWith('n-')){const el=document.querySelector('[data-mdtext]');if(el)renderMermaid(el)}
   document.querySelectorAll('[data-md]').forEach(async el=>{try{el.innerHTML=mdHTML(await blobText(el.dataset.md));mathify(el);renderMermaid(el)}catch{el.innerHTML='<p class="mut">Couldn\u2019t load this file.</p>'}});
@@ -903,6 +928,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.ck){ui.ckCourse=t.value;render()}
   if(t.dataset.rej&&t.value){const n=t.dataset.rej,why=t.value;saveMod(m=>{delete m.ok[n];m.no[n]={at:Date.now(),why}}).then(ok=>ok&&toast('Note rejected. The uploader sees your reason.'))}
   if(t.dataset.act==='auto'){const v=t.checked;saveMod(m=>{m.cfg={...(m.cfg||{}),auto:v}})}
+  if(t.dataset.act==='examdate'){PLAN.exam={...(PLAN.exam||{})};if(t.value)PLAN.exam[t.dataset.c]=t.value;else delete PLAN.exam[t.dataset.c];savePlan();render()}
+  if(t.dataset.act==='when'){PLAN.when={...(PLAN.when||{}),[t.dataset.c]:t.value.trim().slice(0,80)};savePlan();toast('Plan saved')}
   if(t.dataset.act==='tick'){const k=t.dataset.k;if(t.checked)PROG[k]={...(PROG[k]||{}),d:Date.now()};else delete PROG[k];saveProg();render();if(t.checked)toast('Nice! Progress saved.')}
   if(t.dataset.act==='open'){const v=t.checked;saveMod(m=>{m.cfg={...(m.cfg||{}),open:v}})}
   if(t.dataset.act==='drate'){ui.deck.rate=+t.value;try{tts?.setRate(+t.value)}catch{}}
@@ -923,6 +950,10 @@ document.addEventListener('click',async e=>{
   if(a==='abedit'){ui.aboutEdit=!ui.aboutEdit;render()}
   if(a==='rtabgo'){ui.reqTab='sug';location.hash='#requests'}
   if(a==='absave'){const next={...(mod.about||{})};document.querySelectorAll('[data-ab]').forEach(el=>{const k=el.dataset.ab;next[k]={...(next[k]||{}),[el.dataset.f]:el.value.trim()}});saveMod(m=>{m.about=next}).then(ok=>{if(ok){ui.aboutEdit=false;toast('About page saved');render()}})}
+  if(a==='more'){ui.more={...(ui.more||{}),[b.dataset.k]:+b.dataset.n};render()}
+  if(a==='tour'){PLAN.tour=1;savePlan();render()}
+  if(a==='setgoal'){PLAN.goal={wk:weekKey(),n:+b.dataset.n};savePlan();render();toast('Goal set. You’ve got this!')}
+  if(a==='goal'){delete PLAN.goal;savePlan();render()}
   if(a==='mode'){MODE=b.dataset.m;try{localStorage.setItem('kn-mode',MODE)}catch{}location.hash=MODE==='contribute'?'#contribute':'#home';render()}
   if(a==='lb'){ui.lb=b.dataset.t;render()}
   if(a==='lbgo'){ui.lb=b.dataset.t;location.hash='#leaders'}
@@ -1069,10 +1100,11 @@ render();
   claude.use('sample').then(s=>{sample=s;if(s&&!$('#upf'))render()}).catch(()=>{});
   db.doc('u/'+uid).get().then(s=>{if(!s.metadata?.fromCache||s.exists){if(!mineReady){mine=s.exists?clone(s.data()):null;mineReady=true}if(loaded)clearTimeout(timer);derive();render()}}).catch(x=>{err=String(x?.message||x);render()});
   db.doc('apps/'+uid).get().then(s=>{if(s.exists)myApp=s.data()}).catch(()=>{});
-  db.collection('u').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id??d.ref?.id]=d.data()});users=o;loaded=true;if(mineReady&&o[uid])mine=clone(o[uid]);if(!mineReady&&!s.metadata?.fromCache){mine=o[uid]?clone(o[uid]):null;mineReady=true}if(mineReady)clearTimeout(timer);derive();if(!$('#upf'))render()},x=>{err=String(x?.message||x);render()});
-  db.doc('mod/state').onSnapshot(s=>{mod=Object.assign(blankMod(),s.exists?s.data():{});if(!s.metadata?.fromCache||s.exists)modReady=true;derive();if(!$('#upf'))render()},()=>{});
+  db.collection('u').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id??d.ref?.id]=d.data()});users=o;loaded=true;if(mineReady&&o[uid])mine=clone(o[uid]);if(!mineReady&&!s.metadata?.fromCache){mine=o[uid]?clone(o[uid]):null;mineReady=true}if(mineReady)clearTimeout(timer);derive();if(!$('#upf'))soon()},x=>{err=String(x?.message||x);render()});
+  db.doc('mod/state').onSnapshot(s=>{mod=Object.assign(blankMod(),s.exists?s.data():{});if(!s.metadata?.fromCache||s.exists)modReady=true;derive();if(!$('#upf'))soon()},()=>{});
   db.doc('mod/topics').onSnapshot(s=>{topics=s.exists?{...s.data()}:{};const tl=$('#tlist');if(tl)tl.innerHTML=topicChecks();else if(!$('#ck-t'))render()},()=>{});
-  if(admin)db.collection('apps').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id??d.ref?.id]=d.data()});apps=o;if(location.hash==='#admin')render()},()=>{});
+  if(admin)db.collection('apps').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id??d.ref?.id]=d.data()});apps=o;if(location.hash==='#admin')soon()},()=>{});
+  db.collection('data/users/'+uid).doc('plan').get().then(s=>{if(s.exists)PLAN={...s.data()};planReady=true;soon()}).catch(()=>{planReady=true});
   db.collection('data/users/'+uid).doc('progress').get().then(s=>{if(s.exists)PROG={...(s.data().ids||{})};progReady=true;if(!$('#upf'))render()}).catch(()=>{progReady=true});
   db.collection('data/users/'+uid).doc('saved').get().then(s=>{if(s.exists)saved=new Set(s.data().ids||[]);savedReady=true;render()}).catch(()=>{savedReady=true});
 })();
