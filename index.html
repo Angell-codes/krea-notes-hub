@@ -268,7 +268,7 @@ function nav(){
   const r=location.hash.slice(1)||'home';
   if(stage()!=='in'){$('#nav').innerHTML='';return}
   const pend=admin?[...NOTE.values()].filter(n=>nstat(n)==='pend'&&!n.hidden).length:0;
-  const un=inbox().filter(i=>i.at>(mine.seen||0)).length;const L=MODE==='contribute'?[['contribute','Dashboard'],['requests','Requests'],['leaders','Leaderboard'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]]:[['home','Browse'],['studio','Study helper'],['leaders','Leaderboard'],['saved','Saved'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]];if(admin)L.push(['admin','Moderate'+(pend?` (${pend})`:'')]);L.push(['about','About us']);const sw=`<span class="row" style="gap:0;background:#ffffff1a;border-radius:10px;padding:3px;margin-right:6px"><button class="sm" data-act="mode" data-m="study" style="min-height:32px;border:0;${MODE==='study'?'background:#fff;color:var(--indD)':'background:none;color:#d9d6ff'}">Studying</button><button class="sm" data-act="mode" data-m="contribute" style="min-height:32px;border:0;${MODE==='contribute'?'background:#fff;color:var(--indD)':'background:none;color:#d9d6ff'}">Contributing</button></span>`;
+  const un=inbox().filter(i=>i.at>(mine.seen||0)).length;const L=MODE==='contribute'?[['contribute','Dashboard'],['requests','Requests'],['leaders','Leaderboard'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]]:[['home','Browse'],['studio','Study helper'],['leaders','Leaderboard'],['saved','Saved'],['inbox','Inbox'+(un?`<span class="bell">${un}</span>`:'')],['profile','@'+esc(mine.h)]];if(admin)L.push(['admin','Moderate'+(pend?` (${pend})`:'')]);L.push(['first','Why your notes'],['about','About us']);const sw=`<span class="row" style="gap:0;background:#ffffff1a;border-radius:10px;padding:3px;margin-right:6px"><button class="sm" data-act="mode" data-m="study" style="min-height:32px;border:0;${MODE==='study'?'background:#fff;color:var(--indD)':'background:none;color:#d9d6ff'}">Studying</button><button class="sm" data-act="mode" data-m="contribute" style="min-height:32px;border:0;${MODE==='contribute'?'background:#fff;color:var(--indD)':'background:none;color:#d9d6ff'}">Contributing</button></span>`;
   $('#nav').innerHTML=sw+L.map(([h,t])=>`<a href="#${h}" class="${r===h?'on':''}">${t}</a>`).join('')+`<a class="btn coral" href="#upload" style="margin-left:6px">Upload notes</a>`;
 }
 function noteCard(n){
@@ -316,6 +316,7 @@ function vHome(){
   <div class="results" id="res">${searchResults()}</div>
   <div class="stats"><div><b>${NOTES.length}</b><span>notes shared</span></div><div><b>${COURSES.size}</b><span>courses</span></div><div><b>${contributors}</b><span>contributors</span></div></div></div>
   <div>${shelfSVG()}</div></div></section>
+  <section class="wrap" style="padding-top:22px"><a href="#first" class="panel row" style="text-decoration:none;border-color:var(--coral);gap:14px"><span style="font-size:28px">✍️</span><span><b>Your own notes come first.</b> <span class="mut">Nothing beats writing and understanding your own notes in class. We're your backup.</span></span><span class="sp"></span><span style="color:var(--coral);font-weight:800">Read why →</span></a></section>
   ${continueBlock()}
   <section class="wrap band"><h2>Browse by major</h2><div class="grid">${MAJ.map(m=>{const ids=new Set([...COURSES.values()].filter(c=>c.majors.some(x=>x.m===m.id)).map(c=>c.id));const n=NOTES.filter(x=>ids.has(x.c)).length;return `<a class="mcard" href="#major-${m.id}" style="background:${col(m.id)}">${MOTIF[m.id]}<h3>${m.name}</h3><p>${m.blurb}</p><span class="n">${ids.size} courses · ${n} notes →</span></a>`}).join('')}</div></section>
   ${my.length?`<section class="wrap"><h2>Your courses</h2><div class="row">${my.map(c=>`<a class="chip" href="#course-${c.id}" style="padding:9px 14px;text-decoration:none;background:var(--card);border:1.5px solid var(--line)"><span class="av" style="background:${col(c.majors[0].m)};width:10px;height:10px"></span>${esc(c.name)} <span class="mut">${notesFor(c.id).length}</span></a>`).join('')}</div></section>`:''}
@@ -670,6 +671,16 @@ async function hwConvert(b){
     const ta=$('#u-md');ta.value=(ta.value.trim()?ta.value+'\n\n':'')+r.text;ta.style.display='';ui.preview=false;toast(`Typed up ${imgs.length} page${imgs.length>1?'s':''}. Check it, then submit.`)}
   catch(e){toast(aiErr(e))}finally{b.disabled=false;b.textContent='✍️ Handwriting → typed'}
 }
+function vFirst(){
+  return `<section class="hero"><div class="wrap" style="padding-block:clamp(40px,7vw,90px);max-width:900px"><p class="small" style="color:#cfcaff;margin:0">Before you start</p><h1 style="font-size:clamp(36px,6vw,60px)">Your own notes come first</h1><p class="lead" style="font-size:21px">Nothing beats writing your own notes in class and working to understand them. That's where the learning happens.</p></div></section>
+  <section class="wrap band" style="max-width:900px">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">
+  ${[['✍️','Write them yourself','Putting a lecture into your own words is how it sticks. Writing them is part of studying, not a chore before it.'],['🌱','They don’t have to be perfect','Messy handwriting, half-finished diagrams, question marks in the margin: all of that is fine. Imperfect notes you understand beat perfect notes you only read.'],['🛟','We’re your backup','Missed a class, lost a page, or stuck on a topic? That’s what Krea Notes Hub is for: classmates’ notes to fill the gaps and help you check your understanding.']].map(([i,t,d])=>`<div class="panel"><p style="font-size:34px;margin:0">${i}</p><h3 style="margin:8px 0 6px">${t}</h3><p class="mut" style="margin:0">${d}</p></div>`).join('')}</div>
+  <div class="panel" style="margin-top:24px;border-color:var(--coral);text-align:center;padding:clamp(22px,4vw,40px)"><p style="font:700 clamp(22px,3vw,30px)/1.25 Fraunces,serif;margin:0">Success in your courses comes from making notes on your own.<br><span style="color:var(--coral)">Use this site to support that, not replace it.</span></p></div>
+  <h2 style="margin-top:34px">How to use Krea Notes Hub well</h2>
+  <ul style="font-size:17px;line-height:1.8"><li>Take your own notes in class first, then compare them with classmates' notes to spot what you missed.</li><li>Use the Study helper to explain a confusing part, not to skip the reading.</li><li>Quiz yourself with the Quiz master before you look at the answers.</li><li>Share your notes too. Explaining something to others is one of the best ways to learn it.</li></ul>
+  <div class="row" style="margin-top:20px"><a class="btn coral" href="#home">Start browsing</a><a class="btn" href="#upload">Share your notes</a></div></section>`;
+}
 function vAbout(){
   const ab=mod.about||{},ed=ui.aboutEdit&&admin;
   const devCard=d=>{const a=ab[d.k]||{};return `<div class="panel" style="display:flex;flex-direction:column;gap:10px">
@@ -733,7 +744,7 @@ function vGate(s){
   if(s==='nodb')return box('<h1>Sign in to use Krea Notes Hub</h1><p class="lead">Open this page while signed in to the account it was shared with. Notes are only visible to signed-in Krea students.</p>');
   if(s==='banned')return box('<h1>Access removed</h1><p class="lead">A moderator has removed your access. Contact the student moderators if you think this is a mistake.</p>');
   if(s==='rejected')return box(`<h1>We couldn't confirm your Krea email</h1><p class="lead">Check the address and save again to go back in the queue.</p>${card(onboardForm(true))}`);
-  if(s==='onboard')return box(`<h1>Welcome to Krea Notes Hub</h1><p class="lead">Notes here are only for Krea students. Pick a username; other students see that, never your email.</p>${card(onboardForm(false))}`);
+  if(s==='onboard')return box(`<h1>Welcome to Krea Notes Hub</h1><p class="lead">Notes here are only for Krea students. Pick a username; other students see that, never your email.</p><p class="lead" style="font-size:16px">✍️ A reminder before you start: nothing beats writing your own notes in class. We're your backup.</p>${card(onboardForm(false))}`);
   if(s==='pending')return box(`<h1>Almost there, @${esc(mine.h)}</h1><p class="lead">A student moderator will confirm your Krea email, usually within a day. This page opens by itself once you're approved.</p><details style="color:#fff"><summary>Edit my details</summary>${card(onboardForm(true))}</details>`);
 }
 function render(){
@@ -750,6 +761,7 @@ function render(){
   else if(r==='inbox')h=vInbox();
   else if(r==='leaders')h=vLeaders();
   else if(r==='about')h=vAbout();
+  else if(r==='first')h=vFirst();
   else if(r==='contribute')h=vContribute();
   else if(r==='requests')h=vRequests();
   else if(r.startsWith('edit-'))h=vEdit(r.slice(5));
